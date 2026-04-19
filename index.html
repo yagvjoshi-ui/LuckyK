@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💛</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #fdf8f0;
+    --warm: #f5e6cc;
+    --gold: #c9933a;
+    --soft-gold: #e8c07a;
+    --text: #3a2e1e;
+    --muted: #7a6a52;
+  }
+
+  body {
+    background: var(--cream);
+    font-family: 'Lato', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+  }
+
+  /* Floating stars */
+  .stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--soft-gold);
+    opacity: 0;
+    animation: floatStar linear infinite;
+  }
+
+  @keyframes floatStar {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+  }
+
+  /* Card */
+  .card {
+    position: relative;
+    z-index: 1;
+    max-width: 640px;
+    width: 92%;
+    background: #fff;
+    border-radius: 24px;
+    padding: 56px 52px 48px;
+    box-shadow:
+      0 2px 0 var(--soft-gold),
+      0 8px 40px rgba(201,147,58,0.12),
+      0 32px 80px rgba(0,0,0,0.07);
+    text-align: center;
+    animation: cardIn 1s cubic-bezier(.22,1,.36,1) both;
+  }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(40px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Top accent */
+  .accent-bar {
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 64px; height: 4px;
+    background: linear-gradient(90deg, var(--gold), var(--soft-gold));
+    border-radius: 0 0 4px 4px;
+  }
+
+  /* Sun illustration */
+  .sun-wrap {
+    margin: 0 auto 32px;
+    width: 90px; height: 90px;
+    position: relative;
+  }
+
+  .sun {
+    width: 54px; height: 54px;
+    background: radial-gradient(circle at 40% 40%, #ffe49a, var(--gold));
+    border-radius: 50%;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 8px rgba(201,147,58,0.12);
+    animation: pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 8px rgba(201,147,58,0.12); }
+    50%       { box-shadow: 0 0 0 16px rgba(201,147,58,0.06); }
+  }
+
+  .ray {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 3px; height: 14px;
+    background: linear-gradient(to bottom, var(--soft-gold), transparent);
+    border-radius: 2px;
+    transform-origin: 50% calc(100% + 18px);
+    animation: rayGlow 3s ease-in-out infinite;
+  }
+
+  @keyframes rayGlow {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+
+  /* Headings */
+  .eyebrow {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+    animation: fadeUp 1s .3s both;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 5vw, 36px);
+    line-height: 1.25;
+    color: var(--text);
+    margin-bottom: 28px;
+    animation: fadeUp 1s .5s both;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .divider {
+    width: 48px; height: 1px;
+    background: var(--soft-gold);
+    margin: 0 auto 28px;
+    animation: fadeUp 1s .6s both;
+  }
+
+  .body-text {
+    font-size: 16px;
+    line-height: 1.85;
+    color: var(--muted);
+    font-weight: 300;
+    margin-bottom: 36px;
+    animation: fadeUp 1s .7s both;
+  }
+
+  .body-text strong {
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  /* Love note */
+  .love-note {
+    background: linear-gradient(135deg, #fff8ee, #fdf0dc);
+    border: 1px solid var(--warm);
+    border-radius: 16px;
+    padding: 24px 28px 24px;
+    margin-bottom: 32px;
+    text-align: left;
+    position: relative;
+    animation: fadeUp 1s .85s both;
+  }
+
+  .love-note-label {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+    font-weight: 400;
+  }
+
+  .love-note p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 16px;
+    line-height: 1.85;
+    color: var(--text);
+  }
+
+  .love-note .sign {
+    display: block;
+    margin-top: 14px;
+    font-family: 'Lato', sans-serif;
+    font-style: normal;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* Affirmations */
+  .affirmations {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 40px;
+    text-align: left;
+    animation: fadeUp 1s 1s both;
+  }
+
+  .aff {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: #fff;
+    border: 1px solid var(--warm);
+    border-radius: 12px;
+    padding: 14px 18px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+
+  .aff:hover {
+    transform: translateX(4px);
+    box-shadow: -3px 0 0 var(--soft-gold);
+  }
+
+  .aff-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+
+  .aff-text { font-size: 14.5px; line-height: 1.6; color: var(--text); }
+  .aff-text span { color: var(--gold); font-weight: 400; }
+
+  /* CTA button */
+  .btn {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold), #b07c28);
+    color: #fff;
+    font-family: 'Lato', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 16px 40px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    animation: fadeUp 1s 1.1s both;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(201,147,58,0.35);
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(201,147,58,0.45);
+  }
+
+  /* Confetti burst on button click */
+  .confetti-piece {
+    position: fixed;
+    width: 8px; height: 8px;
+    border-radius: 2px;
+    pointer-events: none;
+    z-index: 999;
+    animation: confettiFall 1.4s ease-in forwards;
+  }
+
+  @keyframes confettiFall {
+    0%   { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+    100% { transform: translateY(300px) rotate(720deg) scale(0.3); opacity: 0; }
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 36px;
+    font-size: 12px;
+    color: #c4b89a;
+    letter-spacing: 1px;
+    animation: fadeUp 1s 1.2s both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 520px) {
+    .card { padding: 44px 28px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="card">
+  <div class="accent-bar"></div>
+
+  <!-- Sun -->
+  <div class="sun-wrap" id="sun-wrap">
+    <div class="sun"></div>
+  </div>
+
+  <p class="eyebrow">From Yagvendra, with love</p>
+
+  <h1><em>My Lucky</em><br>is a champ.</h1>
+
+  <div class="divider"></div>
+
+  <div class="love-note">
+    <p class="love-note-label">A note from Yagvendra ❤️</p>
+    <p>I know you're disappointed right now and that's okay, I'm not going to tell you not to be. But I really need you to hear this — this test meant nothing for your future. It was never part of the plan. You took it entirely on your own, just to see what you could do, and that is genuinely one of the things I love most about you.<br><br>The result doesn't change anything. Not your path, not what you're capable of, and definitely not how I see you. I'm proud of you for showing up when you didn't even have to. That's not nothing. That's everything.</p>
+    <span class="sign">Always yours, Yagvendra</span>
+  </div>
+
+  <div class="affirmations">
+    <div class="aff">
+      <span class="aff-icon">✨</span>
+      <p class="aff-text">You are far more than what <span>any test could measure.</span></p>
+    </div>
+    <div class="aff">
+      <span class="aff-icon">❤️</span>
+      <p class="aff-text">The people who know you are proud of you <span>no matter what.</span></p>
+    </div>
+  </div>
+
+  <button class="btn" id="celebrate-btn" onclick="celebrate()">Send me some love ✦</button>
+
+  <p class="footer">Made with love by Yagvendra &nbsp;·&nbsp; You've got this 🌸</p>
+</div>
+
+<script>
+  // Generate floating stars
+  const starsContainer = document.getElementById('stars');
+  const colors = ['#e8c07a','#f5dfa0','#d4a853','#fbedc8'];
+  for (let i = 0; i < 30; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 5 + 2;
+    s.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-duration:${6 + Math.random()*10}s;
+      animation-delay:${Math.random()*12}s;
+    `;
+    starsContainer.appendChild(s);
+  }
+
+  // Draw sun rays
+  const sunWrap = document.getElementById('sun-wrap');
+  const numRays = 10;
+  for (let i = 0; i < numRays; i++) {
+    const ray = document.createElement('div');
+    ray.className = 'ray';
+    const angle = (360 / numRays) * i;
+    ray.style.cssText = `
+      transform: translate(-50%, calc(-100% - 18px)) rotate(${angle}deg);
+      animation-delay: ${(i/numRays)*3}s;
+      margin-left: -1.5px;
+    `;
+    sunWrap.appendChild(ray);
+  }
+
+  // Confetti
+  function celebrate() {
+    const btn = document.getElementById('celebrate-btn');
+    const rect = btn.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+
+    const colors = ['#e8c07a','#c9933a','#f5dfa0','#d45b87','#7ab8e8','#78d48e'];
+    for (let i = 0; i < 50; i++) {
+      const p = document.createElement('div');
+      p.className = 'confetti-piece';
+      const angle = Math.random() * 360;
+      const dist = 80 + Math.random() * 120;
+      const tx = Math.cos(angle * Math.PI / 180) * dist;
+      const ty = Math.sin(angle * Math.PI / 180) * dist - 60;
+      p.style.cssText = `
+        left:${cx}px; top:${cy}px;
+        background:${colors[Math.floor(Math.random()*colors.length)]};
+        border-radius:${Math.random()>0.5?'50%':'2px'};
+        animation-delay:${Math.random()*0.3}s;
+        animation-duration:${1 + Math.random()*0.6}s;
+      `;
+      p.style.setProperty('--tx', tx+'px');
+      p.style.setProperty('--ty', ty+'px');
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 2000);
+    }
+
+    btn.textContent = '💛 You are loved!';
+    btn.style.background = 'linear-gradient(135deg, #d45b87, #b03060)';
+    setTimeout(() => {
+      btn.textContent = 'Send me some love ✦';
+      btn.style.background = '';
+    }, 3000);
+  }
+</script>
+</body>
+</html>
